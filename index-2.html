@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- ВАЖНО: Эта строка делает сайт мобильным -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syper Site | Портфолио</title>
+    <style>
+        /* --- 1. СБРОС И БАЗОВЫЕ СТИЛИ --- */
+        :root {
+            --primary-color: #00d4ff; /* Акцентный цвет (голубой неон) */
+            --bg-color: #121212;      /* Темный фон */
+            --card-bg: #1e1e1e;       /* Фон карточек */
+            --text-color: #ffffff;    /* Белый текст */
+            --text-secondary: #b3b3b3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden; /* Убирает горизонтальную прокрутку */
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- 2. ШАПКА И НАВИГАЦИЯ --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 15px 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        /* Меню для ПК */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Бургер (скрыт на ПК) */
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+        }
+
+        /* --- 3. ГЛАВНЫЙ ЭКРАН (HERO) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: #000;
+            font-weight: bold;
+            border-radius: 5px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        /* --- 4. СЕКЦИИ (Обо мне, Проекты) --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Сетка проектов */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Автоматическая сетка */
+            gap: 30px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #333;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .project-img {
+            height: 200px;
+            background-color: #333; /* Заглушка, если нет картинки */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+        }
+        
+        /* Если будете вставлять реальные картинки:
+        .project-img img { width: 100%; height: 100%; object-fit: cover; } 
+        */
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 { margin-bottom: 10px; }
+        .project-info p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px; }
+
+        /* --- 5. КОНТАКТЫ И ФУТЕР --- */
+        .contact {
+            text-align: center;
+            background-color: #0f0f0f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #000;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        /* =========================================
+           МОБИЛЬНАЯ АДАПТАЦИЯ (MEDIA QUERIES)
+           ========================================= */
+        @media screen and (max-width: 768px) {
+            
+            /* 1. Навигация превращается в выпадающее меню */
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                top: 60px; /* Высота хедера */
+                height: calc(100vh - 60px);
+                background-color: var(--bg-color);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%; /* На весь экран */
+                transform: translateX(100%); /* Скрыто за экраном */
+                transition: transform 0.4s ease-in;
+                border-top: 1px solid #333;
+            }
+
+            .nav-links.nav-active {
+                transform: translateX(0%); /* Выезжает */
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+                opacity: 0; /* Для анимации появления */
+            }
+
+            .burger {
+                display: block; /* Показываем бургер */
+            }
+
+            /* 2. Уменьшаем шрифты */
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+
+            /* 3. Кнопки на всю ширину */
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            /* 4. Сетка проектов в одну колонку */
+            .projects-grid {
+                grid-template-columns: 1fr; 
+                padding: 0 20px;
+            }
+        }
+
+        /* Анимация ссылок в меню */
+        @keyframes navLinkFade {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="logo">SYPER SITE</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#projects">Проекты</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="burger">
+                &#9776; <!-- Символ трех полосок -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Привет, я <span>Разработчик</span></h1>
+            <p>Создаю современные веб-сайты и приложения. Добро пожаловать в мое портфолио.</p>
+            <a href="#projects" class="btn">Смотреть работы</a>
+        </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto; color: var(--text-secondary);">
+                <p>Я увлеченный разработчик, который любит создавать красивые и функциональные интерфейсы. Мой стек технологий включает HTML, CSS, JavaScript и современные фреймворки. Я всегда открыт для новых идей и проектов.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects">
+        <h2 class="section-title">Мои Проекты</h2>
+        <div class="projects-grid">
+            <!-- Проект 1 -->
+            <div class="project-card">
+                <div class="project-img">Изображение 1</div>
+                <div class="project-info">
+                    <h3>Название проекта 1</h3>
+                    <p>Краткое описание проекта. Технологии: HTML, CSS.</p>
+                    <a href="#" style="color: var(--primary-color); font-weight: bold;">Посмотреть &rarr;</a>
+                </div>
+            </div>
+            <!-- Проект 2 -->
+            <div class="project-card">
+                <div class="project-img">Изображение 2</div>
+                <div class="project-info">
+                    <h3>Название проекта 2</h3>
+                    <p>Краткое описание проекта. Технологии: JS, React.</p>
+                    <a href="#" style="color: var(--primary-color); font-weight: bold;">Посмотреть &rarr;</a>
+                </div>
+            </div>
+            <!-- Проект 3 -->
+            <div class="project-card">
+                <div class="project-img">Изображение 3</div>
+                <div class="project-info">
+                    <h3>Название проекта 3</h3>
+                    <p>Краткое описание проекта. Технологии: Python.</p>
+                    <a href="#" style="color: var(--primary-color); font-weight: bold;">Посмотреть &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Связаться со мной</h2>
+            <p style="margin-bottom: 20px; color: var(--text-secondary);">Есть идея? Давайте обсудим её!</p>
+            <a href="mailto:email@example.com" class="btn">Написать письмо</a>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2026 Syper Site. Все права защищены.</p>
+    </footer>
+
+    <!-- Скрипт для мобильного меню -->
+    <script>
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        const navLinks = document.querySelectorAll('.nav-links li');
+
+        burger.addEventListener('click', () => {
+            // Переключаем класс для показа меню
+            nav.classList.toggle('nav-active');
+
+            // Анимация ссылок (появление по очереди)
+            navLinks.forEach((link, index) => {
+                if (link.style.animation) {
+                    link.style.animation = '';
+                } else {
+                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                }
+            });
+
+            // Анимация самого бургера (превращение в крестик - опционально)
+            burger.classList.toggle('toggle');
+        });
+        
+        // Закрывать меню при клике на ссылку
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('nav-active');
+                navLinks.forEach(l => l.style.animation = '');
+            });
+        });
+    </script>
+</body>
+</html>
